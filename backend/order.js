@@ -42,6 +42,8 @@ export class Order {
     if (this.side === 'sell') {
       const symbol = this.symbols[0]
       trader.balance[symbol] -= this.volume
+      // trader.wallet.getPocketBySymbol(symbol).pickUp(this.volume)
+      // опасное место
     }
     if (this.side === 'buy') {
       const symbol = this.symbols[1]

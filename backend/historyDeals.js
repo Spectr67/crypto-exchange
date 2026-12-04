@@ -14,9 +14,9 @@ const historyDeal = {
 
 const historyDeals = []
 
-historyDeals.getVolume24h(['BTC', 'USDT'])
+// historyDeals.getVolume24h(['BTC', 'USDT'])
 
-historyDeals.diff24h(['BTC', 'USDT'])
+// historyDeals.diff24h(['BTC', 'USDT'])
 
 function createHistoryDeal(orderId, takerId, volume) {
   return {
@@ -44,5 +44,6 @@ export function addHistoryDeal(orderId, takerId, volume) {
 }
 
 export function getHistoryDeals() {
-  return [...historyDeals].map(o => structuredClone(o))
+  return historyDeals
+  // return [...historyDeals].map(o => structuredClone(o))
 }

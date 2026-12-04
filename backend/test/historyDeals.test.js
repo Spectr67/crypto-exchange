@@ -4,6 +4,8 @@ addHistoryDeal(1, 2, 3, 4)
 
 const historyDeals = getHistoryDeals()
 
+console.log(historyDeals)
+
 historyDeals.length = 0
 
 console.log(historyDeals)
