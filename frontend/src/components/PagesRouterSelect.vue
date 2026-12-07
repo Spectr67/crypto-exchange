@@ -14,5 +14,6 @@
     <a href="./trader" class="btn btn-outline-success text-start">Trader</a>
     <a href="./wallet" class="btn btn-outline-success text-start">Wallet</a>
     <a href="./withdraw" class="btn btn-outline-success text-start">Withdraw</a>
+    <a href="./coins" class="btn btn-outline-success text-start">coins</a>
   </div>
 </template>

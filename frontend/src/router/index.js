@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import PageExample from '../../pagesInProgress/PageExample.vue'
-import PageBids from '../../pagesInProgress/PageBids.vue'
 import PageCandles from '../../pagesInProgress/PageCandles.vue'
 import PageDepost from '@/pages/PageDepost.vue'
 import PageHistory from '../../pagesInProgress/PageHistory.vue'
@@ -13,6 +12,8 @@ import PageWallet from '@/pages/PageWallet.vue'
 import PageWithdraw from '@/pages/PageWithdraw.vue'
 import PageDepositSuccess from '../../pagesInProgress/PageDepositSuccess.vue'
 import PageAllPairs from '@/pages/PageAllPairs.vue'
+import PageAllCoins from '@/pages/PageAllCoins.vue'
+import PageBids from '@/pages/PageBids.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -74,6 +75,10 @@ const router = createRouter({
     {
       path: '/deposit-success',
       component: PageDepositSuccess,
+    },
+    {
+      path: '/coins',
+      component: PageAllCoins,
     },
   ],
 })
