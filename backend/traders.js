@@ -5,6 +5,8 @@ const traders = []
 export function addTrader() {
   const trader = new Trader()
   traders.push(trader)
+
+  return trader
 }
 
 export function getTraderById(id) {

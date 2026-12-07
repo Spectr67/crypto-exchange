@@ -17,6 +17,7 @@ export class Wallet {
 
   hasAvailableAmountBySymbol(symbol, amount) {
     const pocket = this.getPocketBySymbol(symbol)
+    if (!pocket) return false
     return pocket.hasAvailableAmount(amount)
   }
 

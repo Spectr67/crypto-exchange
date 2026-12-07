@@ -9,6 +9,7 @@ export class Trader {
     // при создании трейдера заполнить покетами
     this.wallet.addPocket('USDT')
     this.wallet.addPocket('BTC')
+    this.wallet.addPocket('ETH')
   }
 
   getOrdersList() {
@@ -24,6 +25,7 @@ export class Trader {
   }
 
   checkWalletAmount(side, volume, price, pairCaption) {
+    console.log(pairCaption)
     const [asset, quote] = pairCaption
     if (side === 'sell') {
       return this.wallet.hasAvailableAmountBySymbol(asset, volume)
