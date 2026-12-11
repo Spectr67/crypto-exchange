@@ -41,54 +41,22 @@ export class Order {
     const trader = getTraderById(this.traderId)
     if (!trader) return false
 
-    let symbol
-    let amount
+    const symbol = this.side === 'sell' ? this.symbols[0] : this.symbols[1]
 
-    if (this.side === 'sell') {
-      symbol = this.symbols[0]
-      amount = this.volume
-    }
+    const amount = this.side === 'sell' ? this.volume : this.cost
 
-    if (this.side === 'buy') {
-      symbol = this.symbols[1]
-      amount = this.cost
-    }
-
-    const pocket = trader.wallet.getPocketBySymbol(symbol)
-
-    if (!pocket || pocket.available < amount) return false
-
-    pocket.available -= amount
-    pocket.freezed += amount
-
-    return true
+    return trader.wallet.pickUpBySymbol(symbol, amount, true)
   }
 
   #unfreezeBalance() {
     const trader = getTraderById(this.traderId)
     if (!trader) return false
 
-    let symbol
-    let amount
+    const symbol = this.side === 'sell' ? this.symbols[0] : this.symbols[1]
 
-    if (this.side === 'sell') {
-      symbol = this.symbols[0]
-      amount = this.volume
-    }
+    const amount = this.side === 'sell' ? this.volume : this.cost
 
-    if (this.side === 'buy') {
-      symbol = this.symbols[1]
-      amount = this.cost
-    }
-
-    const pocket = trader.wallet.getPocketBySymbol(symbol)
-
-    if (!pocket || pocket.freezed < amount) return false
-
-    pocket.freezed -= amount
-    pocket.available += amount
-
-    return true
+    return trader.wallet.putDownBySymbol(symbol, amount, true)
   }
 
   cancel() {

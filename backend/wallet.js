@@ -38,15 +38,17 @@ export class Wallet {
     }
   }
 
-  putDownBySymbol(symbol, incomeValue) {
+  putDownBySymbol(symbol, incomeValue, isFreezed = false) {
     const pocket = this.getPocketBySymbol(symbol)
     if (!pocket) return false
-    return pocket.putDown(incomeValue)
+
+    return pocket.putDown(incomeValue, isFreezed)
   }
 
-  pickUpBySymbol(symbol, expenseValue) {
+  pickUpBySymbol(symbol, expenseValue, isFreezed = false) {
     const pocket = this.getPocketBySymbol(symbol)
     if (!pocket) return false
-    return pocket.pickUp(expenseValue)
+
+    return pocket.pickUp(expenseValue, isFreezed)
   }
 }

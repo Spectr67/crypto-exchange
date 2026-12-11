@@ -1,5 +1,5 @@
-import { computeBids, randId } from './functions.js'
-import { make, orders } from './orders.js'
+import { randId } from './functions.js'
+import { orders } from './orders.js'
 
 export class Pair {
   constructor(symbols) {

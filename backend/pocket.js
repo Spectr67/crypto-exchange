@@ -16,14 +16,25 @@ export default class Pocket {
     return this.available >= amount
   }
 
-  putDown(incomeValue) {
+  putDown(incomeValue, isFreezed = false) {
+    if (isFreezed) {
+      if (this.freezed < incomeValue) return false
+      this.freezed -= incomeValue
+    }
+
     this.available += incomeValue
     return true
   }
 
-  pickUp(expenseValue) {
+  pickUp(expenseValue, isFreezed = false) {
     if (this.available < expenseValue) return false
+
     this.available -= expenseValue
+
+    if (isFreezed) {
+      this.freezed += expenseValue
+    }
+
     return true
   }
 }
