@@ -1,35 +1,45 @@
-import { make, Order, orders } from '../orders-make.js'
-import { take } from '../orders-take.js'
-import { traders } from '../traders.js'
-import { transferBalancePay } from '../transfer.js'
+import { make } from '../functions/make.js'
+import { take } from '../functions/take.js'
+import { orders } from '../orders.js'
+import { addTrader } from '../traders.js'
 
-const maker = traders[0]
-const taker = traders[1]
-console.log(maker)
-console.log(taker)
+const maker = addTrader()
+const taker = addTrader()
 
-make('иван_1', 'buy', 1, 100, ['BTC', 'USDT'])
-make('иван_1', 'buy', 1, 100, ['BTC', 'USDT'])
-make('иван_1', 'buy', 1, 100, ['BTC', 'USDT'])
-make('иван_1', 'buy', 1, 100, ['BTC', 'USDT'])
-make('иван_1', 'buy', 1, 100, ['BTC', 'USDT'])
-make('иван_1', 'buy', 1, 1100, ['BTC', 'USDT'])
-make('иван_1', 'buy', 1, 100, ['BTC', 'USDT'])
+maker.deposit('BTC', 10)
+maker.deposit('ETH', 100)
+maker.deposit('USDT', 10000)
 
-console.log(maker)
-console.log(taker)
-console.log(orders.buy.length)
-console.log('orders.buy.length')
-console.log(orders.sell.length)
-console.log('orders.sell.length')
-take('мария_2', 'buy', ['BTC', 'USDT'], Infinity, 1000)
+taker.deposit('BTC', 10)
+taker.deposit('ETH', 100)
+taker.deposit('USDT', 10000)
 
-// take('мария_2', 'sell', ['USDT', 'BTC'], Infinity, 229)
+console.log('MAKER:', maker)
+console.log('TAKER:', taker)
 
-console.log(maker)
-console.log(taker)
-// // console.log(orders)
-orders.buy.forEach(order => {
-  console.log('volume :>> ', order.volume)
-  console.log('price  :>> ', order.price)
-})
+make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'buy', 1, 1100, ['BTC', 'USDT'])
+make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+
+console.log('BUY ORDERS:', orders.getByCaption('BTC/USDT'))
+
+console.log('Maker wallet:', maker.wallet.pockets)
+console.log('Taker wallet:', taker.wallet.pockets)
+
+take(taker.id, 'buy', ['BTC', 'USDT'], Infinity, 1000)
+
+console.log('MAKER AFTER TAKE:', maker)
+console.log('TAKER AFTER TAKE:', taker)
+
+// console.log('BUY ORDERS AFTER TAKE:', orders.getByCaption('BTC/USDT'))
+
+// orders.getByCaption('BTC/USDT').forEach(order => {
+//   console.log('side:', order.side)
+//   console.log('volume:', order.volume)
+//   console.log('price:', order.price)
+//   console.log('cost:', order.cost)
+// })
