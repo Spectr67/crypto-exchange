@@ -6,9 +6,11 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
   const taker = getTraderById(traderId)
   if (!taker) return
 
-  const ordersSide = orders
-    .getByCaption(caption)
-    .filter(order => order.side === (side === 'buy' ? 'sell' : 'buy'))
+  const ordersSide = orders.getByCaption(caption)
+
+  console.log('!!!!!!!!', ordersSide)
+
+  // .filter(order => order.side === (side === 'buy' ? 'sell' : 'buy'))
 
   if (side === 'buy') {
     if (limitCost !== Infinity) {
@@ -16,7 +18,8 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
       console.log('BUY limitByCost')
 
       let currentLimitCost = limitCost
-
+      // заменить orders[side] на orders.getByCaption(caption).filter(order => order.side === side)
+      // const ordersSide = . . .
       for (const order of ordersSide) {
         const dealResult = transferDeal(
           taker,
@@ -26,15 +29,13 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
         )
 
         const dealResultPay = dealResult.pay
-
+        // dealResult.pay может быть 0, поэтому такой странный if
         if (dealResultPay === false) {
           return
         } else {
           currentLimitCost -= dealResultPay
           // добавляем transaction history
         }
-
-        if (currentLimitCost <= 0) return
       }
     } else {
       // if limitByVolume
@@ -60,8 +61,6 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           currentLimitVolume -= dealResultPay
           // добавляем transaction history
         }
-
-        if (currentLimitVolume <= 0) return
       }
     }
   }
@@ -91,8 +90,6 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           currentLimitCost -= dealResultPayback
           // добавляем transaction history
         }
-
-        if (currentLimitCost <= 0) return
       }
     } else {
       // if limitByVolume
@@ -118,8 +115,6 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           currentLimitVolume -= dealResultPay
           // добавляем transaction history
         }
-
-        if (currentLimitVolume <= 0) return
       }
     }
   }

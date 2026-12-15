@@ -7,27 +7,19 @@ const maker = addTrader()
 const taker = addTrader()
 
 maker.deposit('BTC', 10)
-maker.deposit('USDT', 1000)
-taker.deposit('BTC', 10)
 taker.deposit('USDT', 1000)
 
-console.log(maker)
-console.log(taker)
-
 make(maker.id, 'sell', 2, 150, ['BTC', 'USDT'])
-make(maker.id, 'sell', 2, 120, ['BTC', 'USDT'])
-make(maker.id, 'sell', 1, 130, ['BTC', 'USDT'])
-make(maker.id, 'sell', 1, 110, ['BTC', 'USDT'])
 
-console.log(maker)
-console.log(taker)
+console.log(maker.wallet.pockets)
+// console.log(taker.wallet.pockets)
 
 console.log('Количество ордеров:', orders.getByCaption('BTC/USDT').length)
 
-take(taker.id, 'sell', ['BTC', 'USDT'], 2, Infinity)
+take(taker.id, 'sell', 'BTC/USDT', 2, Infinity)
 
-console.log(maker)
-console.log(taker)
+console.log(maker.wallet.pockets)
+// console.log(taker.wallet.pockets)
 
 orders.getByCaption('BTC/USDT').forEach(order => {
   console.log('side:', order.side)
