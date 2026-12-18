@@ -28,7 +28,6 @@ function createHistoryDeal(orderId, takerId, volume) {
     // cost, // computed
     getPrice() {
       // const order = {} // getOrderById(this.orderId)
-      // console.log(order)
       return order.price
     },
   }

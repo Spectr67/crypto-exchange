@@ -39,24 +39,18 @@ export class Order {
 
   #freezeBalance() {
     const trader = getTraderById(this.traderId)
-    if (!trader) return false
-
+    if (!trader) throw new Error(`not valid traderId ${symbol}`)
     const symbol = this.side === 'sell' ? this.symbols[0] : this.symbols[1]
-
     const amount = this.side === 'sell' ? this.volume : this.cost
-
-    return trader.wallet.pickUpBySymbol(symbol, amount, true)
+    return trader.wallet.pickUpBySymbol(symbol, amount)
   }
 
   #unfreezeBalance() {
     const trader = getTraderById(this.traderId)
-    if (!trader) return false
-
+    if (!trader) throw new Error(`not valid traderId ${symbol}`)
     const symbol = this.side === 'sell' ? this.symbols[0] : this.symbols[1]
-
     const amount = this.side === 'sell' ? this.volume : this.cost
-
-    return trader.wallet.putDownBySymbol(symbol, amount, true)
+    return trader.wallet.putDownBySymbol(symbol, amount)
   }
 
   cancel() {

@@ -17,16 +17,16 @@ export class Trader {
   }
 
   deposit(symbol, amount) {
-    return this.wallet.putDownBySymbol(symbol, amount)
+    return this.wallet.putDownBySymbol(symbol, amount) // как бы заглушка
   }
 
   withdraw(symbol, amount) {
-    return this.wallet.pickUpBySymbol(symbol, amount)
+    return this.wallet.pickUpBySymbol(symbol, amount) // как бы заглушка
   }
 
-  checkWalletAmount(side, volume, price, pairCaption) {
-    console.log(pairCaption)
-    const [asset, quote] = pairCaption
+  checkWalletAmount(side, volume, price, symbols) {
+    // console.log('>>>>', symbols)
+    const [asset, quote] = symbols
     if (side === 'sell') {
       return this.wallet.hasAvailableAmountBySymbol(asset, volume)
     }
