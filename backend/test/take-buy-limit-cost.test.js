@@ -7,39 +7,28 @@ const maker = addTrader()
 const taker = addTrader()
 
 maker.deposit('BTC', 10)
-maker.deposit('ETH', 100)
-maker.deposit('USDT', 10000)
-
-taker.deposit('BTC', 10)
-taker.deposit('ETH', 100)
 taker.deposit('USDT', 10000)
 
-console.log('MAKER:', maker)
-console.log('TAKER:', taker)
+make(maker.id, 'sell', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'sell', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'sell', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'sell', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'sell', 1, 100, ['BTC', 'USDT'])
+make(maker.id, 'sell', 1, 1100, ['BTC', 'USDT'])
+make(maker.id, 'sell', 1, 100, ['BTC', 'USDT'])
 
-make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
-make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
-make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
-make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
-make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
-make(maker.id, 'buy', 1, 1100, ['BTC', 'USDT'])
-make(maker.id, 'buy', 1, 100, ['BTC', 'USDT'])
+take(taker.id, 'buy', 'BTC/USDT', Infinity, 1000)
 
-console.log('BUY ORDERS:', orders.getByCaption('BTC/USDT'))
+console.log(maker.wallet.getPocketBySymbol('USDT').available === 500)
+console.log(maker.wallet.getPocketBySymbol('BTC').available === 3)
 
-console.log('Maker wallet:', maker.wallet.pockets)
-console.log('Taker wallet:', taker.wallet.pockets)
+console.log(orders.getByCaption('BTC/USDT')[0].volume === 0)
+console.log(orders.getByCaption('BTC/USDT')[1].volume === 0)
+console.log(orders.getByCaption('BTC/USDT')[2].volume === 0)
+console.log(orders.getByCaption('BTC/USDT')[3].volume === 0)
+console.log(orders.getByCaption('BTC/USDT')[4].volume === 0)
+console.log(orders.getByCaption('BTC/USDT')[5].volume === 1)
+console.log(orders.getByCaption('BTC/USDT')[6].volume === 1)
 
-take(taker.id, 'buy', ['BTC', 'USDT'], Infinity, 1000)
-
-console.log('MAKER AFTER TAKE:', maker)
-console.log('TAKER AFTER TAKE:', taker)
-
-// console.log('BUY ORDERS AFTER TAKE:', orders.getByCaption('BTC/USDT'))
-
-// orders.getByCaption('BTC/USDT').forEach(order => {
-//   console.log('side:', order.side)
-//   console.log('volume:', order.volume)
-//   console.log('price:', order.price)
-//   console.log('cost:', order.cost)
-// })
+console.log(taker.wallet.getPocketBySymbol('BTC').available === 5)
+console.log(taker.wallet.getPocketBySymbol('USDT').available === 9500)

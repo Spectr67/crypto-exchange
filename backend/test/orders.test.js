@@ -19,7 +19,6 @@ trader2.deposit('USDT', 10000)
 // console.log('TEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEST')
 
 make(trader.id, 'sell', 1, 400, ['BTC', 'USDT'])
-make(trader.id, 'sell', 1, 300, ['BTC', 'USDT'])
 make(trader.id, 'buy', 1, 100, ['BTC', 'USDT'])
 make(trader.id, 'buy', 1, 200, ['BTC', 'USDT'])
 
