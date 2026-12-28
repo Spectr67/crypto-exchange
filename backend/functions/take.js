@@ -14,7 +14,6 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
     if (limitCost !== Infinity) {
       // if limitByCost
       console.log('BUY limitByCost')
-
       let currentLimitCost = limitCost
       // заменить orders[side] на orders.getByCaption(caption).filter(order => order.side === side)
       // const ordersSide = . . .
@@ -40,7 +39,6 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
       console.log('BUY limitByVolume')
 
       let currentLimitVolume = limitVolume
-
       for (const order of ordersSide) {
         // console.log(currentLimitVolume)
 
@@ -51,12 +49,13 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           Infinity,
         )
 
-        const dealResultPay = dealResult.pay
-
-        if (!dealResultPay) {
+        const dealResultPayback = dealResult.payback
+        // console.log('>', dealResultPayback)
+        // console.log('>>', currentLimitVolume)
+        if (!dealResultPayback) {
           return
         } else {
-          currentLimitVolume -= dealResultPay
+          currentLimitVolume -= dealResultPayback
           // добавляем transaction history
         }
       }

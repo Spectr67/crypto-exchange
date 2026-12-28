@@ -54,7 +54,7 @@ export function transferDeal(taker, order, limitVolume, limitCost) {
       order.symbols[0],
       order.volume,
     )
-
+    // console.log('>>>', payback)
     if (payback === false) {
       console.log('order do not transfer "buy"')
       return { payback: false, pay: false }

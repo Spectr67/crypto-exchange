@@ -16,12 +16,12 @@ make(maker.id, 'buy', 1, 180, ['BTC', 'USDT'])
 take(taker.id, 'buy', 'BTC/USDT', 2, Infinity)
 
 console.log(maker.wallet.getPocketBySymbol('USDT').available === 50)
-console.log(maker.wallet.getPocketBySymbol('BTC').available === 1)
+console.log(maker.wallet.getPocketBySymbol('BTC').available === 2)
 // почему выкупило только 1 ордер?
 
 console.log(orders.getByCaption('BTC/USDT')[0].volume === 0)
-console.log(orders.getByCaption('BTC/USDT')[1].volume === 1)
+console.log(orders.getByCaption('BTC/USDT')[1].volume === 0)
 console.log(orders.getByCaption('BTC/USDT')[2].volume === 1)
 
-console.log(taker.wallet.getPocketBySymbol('BTC').available === 4)
-console.log(taker.wallet.getPocketBySymbol('USDT').available === 120)
+console.log(taker.wallet.getPocketBySymbol('BTC').available === 3)
+console.log(taker.wallet.getPocketBySymbol('USDT').available === 270)
