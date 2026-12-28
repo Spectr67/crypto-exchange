@@ -1,58 +1,25 @@
 import { getTradersAll, addTrader, checkWalletByTraderId } from '../traders.js'
 
 const symbols = ['BTC', 'USDT']
-const traders = getTradersAll()
-
 addTrader()
+const trader = getTradersAll()[0]
+trader.deposit('USDT', 1000)
+trader.deposit('BTC', 15)
 
-traders[0].deposit('USDT', 10000)
-traders[0].deposit('BTC', 15)
+const canSellSuccess = checkWalletByTraderId(trader.id, 'sell', 15, 50, symbols)
+console.log(canSellSuccess === true)
 
-console.log(traders[0])
+const canSellFail = checkWalletByTraderId(trader.id, 'sell', 16, 50, symbols)
+console.log(canSellFail === false)
 
-const canSellSuccess = checkWalletByTraderId(
-  traders[0].id,
-  'sell',
-  15,
-  50000,
-  symbols,
-)
-console.log(canSellSuccess)
+const canBuySuccess = checkWalletByTraderId(trader.id, 'buy', 1, 900, symbols)
+console.log(canBuySuccess === true)
 
-const canSellFail = checkWalletByTraderId(
-  traders[0].id,
-  'sell',
-  16,
-  50000,
-  symbols,
-)
-console.log(canSellFail)
+const canBuyFail = checkWalletByTraderId(trader.id, 'buy', 1, 1001, symbols)
+console.log(canBuyFail === false)
 
-const canBuySuccess = checkWalletByTraderId(
-  traders[0].id,
-  'buy',
-  1,
-  10000,
-  symbols,
-)
-console.log(canBuySuccess)
-
-const canBuyFail = checkWalletByTraderId(
-  traders[0].id,
-  'buy',
-  1,
-  10001,
-  symbols,
-)
-console.log(canBuyFail)
 const invalidTrader = checkWalletByTraderId('non_id', 'buy', 1, 100, symbols)
-console.log(invalidTrader)
+console.log(invalidTrader === false)
 
-const invalidSide = checkWalletByTraderId(
-  traders[0].id,
-  'hold',
-  1,
-  100,
-  symbols,
-)
-console.log(invalidSide)
+const invalidSide = checkWalletByTraderId(trader.id, 'hold', 1, 100, symbols)
+console.log(invalidSide === false)

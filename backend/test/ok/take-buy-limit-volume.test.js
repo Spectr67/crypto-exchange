@@ -1,7 +1,7 @@
-import { make } from '../functions/make.js'
-import { take } from '../functions/take.js'
-import { orders } from '../orders.js'
-import { addTrader } from '../traders.js'
+import { make } from '../../functions/make.js'
+import { take } from '../../functions/take.js'
+import { orders } from '../../orders.js'
+import { addTrader } from '../../traders.js'
 
 const maker = addTrader()
 const taker = addTrader()

@@ -1,7 +1,7 @@
-import { make } from '../functions/make.js'
-import { take } from '../functions/take.js'
-import { orders } from '../orders.js'
-import { addTrader } from '../traders.js'
+import { make } from '../../functions/make.js'
+import { take } from '../../functions/take.js'
+import { orders } from '../../orders.js'
+import { addTrader } from '../../traders.js'
 
 // AAA testing
 
@@ -15,7 +15,7 @@ make(maker.id, 'sell', 1, 150, ['BTC', 'USDT'])
 make(maker.id, 'sell', 1, 180, ['BTC', 'USDT'])
 
 // act
-take(taker.id, 'sell', 'BTC/USDT', 2, Infinity)
+take(taker.id, 'sell', 'BTC/USDT', Infinity, 300)
 
 // assert
 console.log(maker.wallet.getPocketBySymbol('USDT').available === 270)

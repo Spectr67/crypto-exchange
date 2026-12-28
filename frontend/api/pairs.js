@@ -1,4 +1,7 @@
-async function getPairs() {
+// const url = 'https://artur-stock.com/api/v0/pairs'
+// const pairs = await fetch(url, traderId)
+
+export async function apiGetPairsAll(traderId) {
   return [
     {
       id: 1,
