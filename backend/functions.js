@@ -49,3 +49,9 @@ export function checkPositive(...numbers) {
   if (!result) console.log('ERRINCORRECTNUMBER')
   return result
 }
+
+function fullClone(obj) {
+  const copyObj = structuredClone(obj)
+  Object.setPrototypeOf(copyObj, Object.getPrototypeOf(obj))
+  return copyObj
+}

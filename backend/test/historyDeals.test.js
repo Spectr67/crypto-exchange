@@ -1,27 +1,33 @@
-import { addHistoryDeal, getHistoryDeals } from '../historyDeals.js'
+import {
+  addHistoryDeal,
+  getHistoryDealById,
+  getHistoryDeals,
+} from '../historyDeals.js'
 
-addHistoryDeal(1, 2, 3, 4)
-
+// проверяем, что при история сделок пустая в начале работы
 const historyDeals = getHistoryDeals()
+console.log(historyDeals.length === 0)
 
-console.log(historyDeals)
+// проверяем, что при НЕправильном orderId сделка НЕ добавляется в историю
+const historyDealId = addHistoryDeal(1, 2, 3)
+console.log(historyDeals.length === 0)
 
-historyDeals.length = 0
+//? проверяем, что при правильном orderId сделка добавляется в историю
 
-console.log(historyDeals)
+// проверяем, что при правильном orderId и правильном takerId сделка добавляется в историю
 
-const historyDeals2 = getHistoryDeals()
+// проверяем, что historyDeal.getCaption() работает корректно
 
-console.log(historyDeals2)
+// проверяем, что historyDeal.getMakerId() работает корректно
 
-historyDeals2[0].date = 'foo'
+// проверяем, что historyDeal.getPrice() работает корректно
 
-console.log(historyDeals2)
+// проверяем, что historyDeal.getCost() работает корректно
 
-const historyDeals3 = getHistoryDeals()
+// проверяем, что historyDeal.getSide() работает корректно
 
-console.log(historyDeals3)
+//
 
-console.log(4 / 3)
+//
 
-// console.log(historyDeals3[2])
+// getHistoryDealById(historyDealId).getPrice()

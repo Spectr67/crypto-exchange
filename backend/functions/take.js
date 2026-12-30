@@ -31,7 +31,7 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           return
         } else {
           currentLimitCost -= dealResultPay
-          // добавляем transaction history
+          // добавляем historyDeals
         }
       }
     } else {
@@ -56,7 +56,7 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           return
         } else {
           currentLimitVolume -= dealResultPayback
-          // добавляем transaction history
+          // добавляем historyDeals
         }
       }
     }
@@ -85,7 +85,7 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           return
         } else {
           currentLimitCost -= dealResultPayback
-          // добавляем transaction history
+          // добавляем historyDeals
         }
       }
     } else {
@@ -110,7 +110,7 @@ export function take(traderId, side, caption, limitVolume, limitCost) {
           return
         } else {
           currentLimitVolume -= dealResultPay
-          // добавляем transaction history
+          // добавляем historyDeals
         }
       }
     }

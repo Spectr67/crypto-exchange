@@ -19,6 +19,10 @@ class Orders {
   getByTraderId(traderId) {
     return this.list.filter(order => order.traderId === traderId)
   }
+
+  getById(id) {
+    return this.list.find(order => order.id === id)
+  }
 }
 
 export const orders = new Orders()
